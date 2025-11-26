@@ -1,5 +1,5 @@
-:local ifName "ifName";  # e.g "ether2"
-:local scheduleName "YOUR_SCHEDULE_NAME_HERE";
+:local ifName "ether2"
+:local scheduleName "power_check_schedule"
 
 :local telegramBotTokenChannel "BOT_TOKEN_ONE";
 :local telegramChatIdChannel "CHAT_ID_ONE";
@@ -124,10 +124,10 @@
 
         /system scheduler set [find name=$scheduleName] comment=($powerWasOnMessage."_".$currentTime);
 
-        :local urlGroup ("https://api.telegram.org/bot".$telegramBotTokenChannel."/sendMessage?chat_id=".$telegramChatIdChannel."&text=âš¡ Ð¡Ð²Ñ–Ñ‚Ð»Ð¾ Ñ” âš¡%0A%0AÐ’Ñ–Ð´ÐºÐ»ÑŽÑ‡Ð°Ð»Ð¸ Ð½Ð° ".$timeDiff." ðŸ‘Œ");
+        :local urlGroup ("https://api.telegram.org/bot".$telegramBotTokenChannel."/sendMessage?chat_id=".$telegramChatIdChannel."&text=⚡ Світло є ⚡%0A%0AВідключали на ".$timeDiff." 👌");
         /tool fetch url=$urlGroup
 
-        :local urlPrivate ("https://api.telegram.org/bot".$telegramBotTokenPrivate."/sendMessage\?chat_id=".$telegramChatIdPrivate."&text=ðŸ‘%20Good%20ðŸ‘%0A%0APOWER%20ON");
+        :local urlPrivate ("https://api.telegram.org/bot".$telegramBotTokenPrivate."/sendMessage\?chat_id=".$telegramChatIdPrivate."&text=👍%20Good%20👍%0A%0APOWER%20ON");
         /tool fetch url=$urlPrivate
     }
     
@@ -142,10 +142,10 @@
 
         /system scheduler set [find name=$scheduleName] comment=($powerWasOffMessage."_".$currentTime);;
 
-        :local urlGroup ("https://api.telegram.org/bot".$telegramBotTokenChannel."/sendMessage?chat_id=".$telegramChatIdChannel."&text=ðŸ˜¢ Ð¡Ð²Ñ–Ñ‚Ð»Ð° Ð½ÐµÐ¼Ð°Ñ” ðŸ˜¢%0A%0AÐ¥Ð¾Ñ‡Ð° Ð±ÑƒÐ»Ð¾ Ñ†Ñ–Ð»Ð¸Ñ… ".$timeDiff." ðŸ˜”");
+        :local urlGroup ("https://api.telegram.org/bot".$telegramBotTokenChannel."/sendMessage?chat_id=".$telegramChatIdChannel."&text=😢 Світла немає 😢%0A%0AХоча було цілих ".$timeDiff." 😔");
         /tool fetch url=$urlGroup
 
-        :local urlPrivate ("https://api.telegram.org/bot".$telegramBotTokenPrivate."/sendMessage\?chat_id=".$telegramChatIdPrivate."&text=âš ï¸%20Warning%20âš ï¸%0A%0APOWER%20OFF");
+        :local urlPrivate ("https://api.telegram.org/bot".$telegramBotTokenPrivate."/sendMessage\?chat_id=".$telegramChatIdPrivate."&text=⚠️%20Warning%20⚠️%0A%0APOWER%20OFF");
         /tool fetch url=$urlPrivate
     }
 }
